@@ -1,5 +1,10 @@
 # COVID-19 Detection from CT Scan Images Using Topological Data Analysis
 
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![TDA](https://img.shields.io/badge/Method-Persistent%20Homology%20(giotto--tda)-0891B2)](https://github.com/giotto-ai/giotto-tda)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](./LICENSE)
+
+
 Chest CT classification pipeline (**COVID** vs. **non-COVID**) that extracts **persistent homology** descriptors using **Topological Data Analysis (TDA)** and classifies them with an incremental **Random Forest** ensemble.
 
 ## Overview
@@ -62,3 +67,13 @@ python main.py --data_directory /path/to/ct_dataset --epochs 10 --trees_per_epoc
 
 ## License
 Licensed under the **Apache License 2.0** ([`LICENSE`](./LICENSE)).
+
+## Citation
+```bibtex
+@misc{rehman2026covidtda,
+  title={COVID-19 Detection from CT Scan Images Using Topological Data Analysis},
+  author={Rehman, Hafiz Abdul},
+  year={2026},
+  howpublished={\url{https://github.com/Abdul-Insighht/Covid-Detection-from-CT-scan-images-using-TDA}}
+}
+```
