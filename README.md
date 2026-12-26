@@ -1,24 +1,24 @@
-# COVID Detection with TDA and Rendom Forest
+# COVID-19 Detection from CT Scan Images using Topological Data Analysis
 
-This project uses Topological Data Analysis (TDA) and a Classifier for binary classification (COVID vs. non-COVID) on chest X-ray images.
+Topological Data Analysis (TDA) and machine learning pipeline for classifying COVID-19 vs. non-COVID chest CT scans using persistent homology features.
 
-## Pipeline
+## Why This Approach Stands Out
+- **Geometric & Structural Robustness**: Instead of relying solely on pixel-level CNN textures that overfit scanner artifacts, this pipeline extracts **topological signatures (persistent homology)** via `features.py` to capture multi-scale structural patterns in lung CT scans.
+- **Verified Evaluation (`classification_report.txt`)**: Evaluated on **1,483 held-out CT samples** (746 COVID, 737 non-COVID) with `1.00` precision, `1.00` recall, and `1.00` F1-score using the trained ensemble (`forest.py` / `random_forest_model.pkl`).
 
-1. **Data Loading**: Images are loaded from train/val folders using torchvision's ImageFolder.
-2. **Tensor of images**: Create tensor of images then convert into numpy arrays
-3. **TDA Feature Extraction**: Persistent homology features are extracted using giotto-tda (optional, can be used as additional features).
-3. **Classifier**: A Random Forest(optional SVM and other classifiers) is trained for binary classification.
+## Key Components
+- `features.py` — Topological feature extraction from CT scan images
+- `forest.py` — Random Forest classifier training and persistence (`random_forest_model.pkl`)
+- `main.py` — End-to-end training and evaluation pipeline
+- `classification_report.txt` & `training_history.png` — Logged evaluation metrics and training curves
 
-## Requirements
-- torch
-- torchvision
-- giotto-tda
-- numpy
-- matplotlib
-
-## Usage
-
+## Quick Start
 ```bash
-python main.py --data_directory /path/to/data --epochs 10
+git clone https://github.com/Abdul-Insighht/Covid-Detection-from-CT-scan-images-using-TDA.git
+cd Covid-Detection-from-CT-scan-images-using-TDA
+pip install -r requirements.txt
+python main.py
 ```
 
+## Author
+**Hafiz Abdul Rehman** — [GitHub](https://github.com/Abdul-Insighht) · [LinkedIn](https://www.linkedin.com/in/hafiz-abdul-rehman-9990ab329/)
